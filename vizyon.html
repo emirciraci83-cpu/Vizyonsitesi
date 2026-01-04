@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uluslararası Vizyon Üniversitesi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #002B5C;
+            --secondary-color: #C62828; 
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+       
+        .top-bar {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .top-bar a:hover {
+            color: #ccc;
+        }
+
+       
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--dark-text) !important;
+            font-weight: 500;
+            margin-right: 15px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .dropdown-menu {
+            border-top: 3px solid var(--secondary-color);
+        }
+
+       
+        .carousel-item {
+            height: 600px;
+        }
+        
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6); 
+        }
+
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+
+        .quick-links {
+            margin-top: -50px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        .quick-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .quick-box:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .quick-box i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+
+        .news-card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .date-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .stats-section {
+            background: url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') fixed;
+            background-size: cover;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .stats-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 43, 92, 0.9);
+        }
+
+        .stat-item {
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #bbb;
+            padding-top: 60px;
+        }
+
+        footer h5 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        footer a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            background-color: black;
+            padding: 20px 0;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+        .logo-img {
+    height: 55px;      
+    width: auto;       
+}
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="contact-info">
+                <i class="fas fa-phone-alt me-2"></i> +389 42 222 325
+                <span class="mx-3">|</span>
+                <i class="fas fa-envelope me-2"></i> info@vision.edu.mk
+            </div>
+            <div class="social-top d-none d-md-block">
+                <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-youtube"></i></a>
+                <span class="ms-2 border-start ps-3">
+                    <a href="#" class="fw-bold">TR</a> | <a href="#">EN</a> | <a href="#">MK</a>
+                </span>
+            </div>
+        </div>
+    </div>
+<a class="navbar-brand d-flex align-items-center" href="#">
+    <img src="vizyon (1).png" alt="Logo" class="logo-img me-2">
+    <span class="fw-bold text-primary">VISION</span>
+    <span class="ms-1 fw-light">UNIVERSITY</span>
+</a>
+
+</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Anasayfa</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Kurumsal</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Hakkımızda</a></li>
+                            <li><a class="dropdown-item" href="#">Yönetim</a></li>
+                            <li><a class="dropdown-item" href="#">Kampüs</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Akademik</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Fakülteler</a></li>
+                            <li><a class="dropdown-item" href="#">Enstitüler</a></li>
+                            <li><a class="dropdown-item" href="#">Akademik Takvim</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Öğrenci</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-danger text-white ms-3 rounded-pill px-4" href="#" onclick="girisYap()">OBS GİRİŞ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block text-start" style="bottom: 20%;">
+                    <div class="container">
+                        <h5 class="text-uppercase text-warning mb-3">Geleceği Şekillendir</h5>
+                        <h1>ULUSLARARASI VİZYON<br>ÜNİVERSİTESİ</h1>
+                        <p class="lead mb-4">Avrupa Standartlarında Türkçe Eğitim</p>
+                        <a href="#" class="btn btn-light btn-lg rounded-0 px-4">Keşfet</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block text-start" style="bottom: 20%;">
+                    <div class="container">
+                        <h5 class="text-uppercase text-warning mb-3">Akademik Başarı</h5>
+                        <h1>2025 KAYITLARI<br>BAŞLADI</h1>
+                        <p class="lead mb-4">Kariyerine güçlü bir başlangıç yap.</p>
+                        <a href="#" class="btn btn-danger btn-lg rounded-0 px-4">Başvur</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="container quick-links">
+        <div class="row g-0 shadow-lg">
+            <div class="col-md-3 col-6">
+                <div class="quick-box">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h5>Öğrenci İşleri</h5>
+                    <p class="small mb-0 d-none d-lg-block">Sınavlar, notlar ve ders kayıtları</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="quick-box" style="background-color: #003d82;">
+                    <i class="fas fa-book-open"></i>
+                    <h5>Kütüphane</h5>
+                    <p class="small mb-0 d-none d-lg-block">E-Kaynaklar ve veritabanı</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="quick-box" style="background-color: #004fb3;">
+                    <i class="fas fa-laptop-code"></i>
+                    <h5>Uzaktan Eğitim</h5>
+                    <p class="small mb-0 d-none d-lg-block">Online ders platformu</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="quick-box" style="background-color: var(--secondary-color);">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <h5>Web Mail</h5>
+                    <p class="small mb-0 d-none d-lg-block">Kurumsal e-posta girişi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="container my-5 py-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h6 class="text-danger fw-bold text-uppercase">Gündem</h6>
+                <h2 class="section-title mb-0">Haberler & Duyurular</h2>
+            </div>
+            <a href="#" class="btn btn-outline-primary rounded-pill">Tümünü Gör <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card news-card h-100">
+                    <div class="position-relative">
+                        <img src="https://placehold.co/600x400/002B5C/FFF?text=Konferans" class="card-img-top" alt="...">
+                        <div class="date-badge">16 ARA</div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Uluslararası Bilim Konferansı</h5>
+                        <p class="card-text text-muted">Üniversitemiz ev sahipliğinde düzenlenen 5. Uluslararası Bilim Konferansı başarıyla tamamlandı.</p>
+                        <a href="#" class="text-danger fw-bold text-decoration-none">Devamını Oku <i class="fas fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card news-card h-100">
+                    <div class="position-relative">
+                        <img src="https://placehold.co/600x400/C62828/FFF?text=Mezuniyet" class="card-img-top" alt="...">
+                        <div class="date-badge">12 ARA</div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">2024-2025 Mezuniyet Töreni</h5>
+                        <p class="card-text text-muted">Mezuniyet töreni programı ve cübbe dağıtım tarihleri hakkında detaylı bilgilendirme.</p>
+                        <a href="#" class="text-danger fw-bold text-decoration-none">Devamını Oku <i class="fas fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card news-card h-100">
+                    <div class="position-relative">
+                        <img src="https://placehold.co/600x400/333/FFF?text=Proje" class="card-img-top" alt="...">
+                        <div class="date-badge">05 ARA</div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Erasmus+ Proje Başvuruları</h5>
+                        <p class="card-text text-muted">Avrupa'da eğitim fırsatı için Erasmus+ öğrenim hareketliliği başvuruları başladı.</p>
+                        <a href="#" class="text-danger fw-bold text-decoration-none">Devamını Oku <i class="fas fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-overlay"></div>
+        <div class="container position-relative z-2">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <div class="stat-item">
+                        <i class="fas fa-user-graduate fa-3x mb-3 text-warning"></i>
+                        <div class="stat-number">5000+</div>
+                        <div>Mezun Öğrenci</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <div class="stat-item">
+                        <i class="fas fa-chalkboard-teacher fa-3x mb-3 text-warning"></i>
+                        <div class="stat-number">150+</div>
+                        <div>Akademik Personel</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <i class="fas fa-university fa-3x mb-3 text-warning"></i>
+                        <div class="stat-number">5</div>
+                        <div>Fakülte</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <i class="fas fa-globe-europe fa-3x mb-3 text-warning"></i>
+                        <div class="stat-number">12</div>
+                        <div>Uluslararası Ortaklık</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5 py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded shadow-lg" alt="Kampüs">
+            </div>
+            <div class="col-lg-6 ps-lg-5 mt-4 mt-lg-0">
+                <h6 class="text-danger fw-bold">NEDEN VİZYON?</h6>
+                <h2 class="display-6 fw-bold text-primary mb-4">Geleceğin Liderlerini Yetiştiriyoruz</h2>
+                <p class="lead text-muted">Uluslararası Vizyon Üniversitesi, modern eğitim anlayışı ve güçlü akademik kadrosuyla öğrencilerini küresel dünyaya hazırlamaktadır.</p>
+                <p>Kuzey Makedonya'nın kalbinde, Türkçe eğitim veren öncü bir kurum olarak, kültürel değerlerimizi evrensel bilimle harmanlıyoruz.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> %100 Türkçe Eğitim</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> YÖK Tanınırlığı</li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Modern Kampüs</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Ekonomik Fiyatlar</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary mt-3 px-4">Detaylı Bilgi</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-white border-0 ps-0 mb-3">VISION UNIVERSITY</h5>
+                    <p class="small">Uluslararası Vizyon Üniversitesi, eğitimde mükemmelliği hedefleyen, yenilikçi ve araştırmacı bireyler yetiştiren bir yükseköğretim kurumudur.</p>
+                    <div class="mt-4">
+                        <a href="#" class="d-inline me-3 text-white"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="d-inline me-3 text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="d-inline me-3 text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="d-inline text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Hızlı Erişim</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>Anasayfa</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>Hakkımızda</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>Akademik</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Fakülteler</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>Hukuk Fakültesi</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>İktisat Fakültesi</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>Mimarlık Fakültesi</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>Bilişim Fakültesi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>İletişim</h5>
+                    <ul class="list-unstyled text-small">
+                        <li class="mb-3 d-flex"><i class="fas fa-map-marker-alt mt-1 me-3 text-danger"></i> Major Cengo Skenderi, Gostivar, North Macedonia</li>
+                        <li class="mb-3 d-flex"><i class="fas fa-phone mt-1 me-3 text-danger"></i> +389 42 222 325</li>
+                        <li class="d-flex"><i class="fas fa-envelope mt-1 me-3 text-danger"></i> info@vision.edu.mk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright text-center text-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-md-start">
+                        &copy; 2025 Vision International University. Tüm Hakları Saklıdır.
+                    </div>
+                    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                        <a href="#" class="text-white d-inline me-3" style="font-size: 0.8rem;">Gizlilik Politikası</a>
+                        <a href="#" class="text-white d-inline" style="font-size: 0.8rem;">Kullanım Şartları</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        function girisYap() {
+            let ogrenciNo = prompt("Öğrenci Numaranızı Giriniz:");
+            if (ogrenciNo != null && ogrenciNo != "") {
+                alert("Hoşgeldin " + ogrenciNo + "! Öğrenci Bilgi Sistemine yönlendiriliyorsunuz.");
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow');
+            } else {
+                navbar.classList.remove('shadow');
+            }
+        });
+    </script>
+</body>
+</html>
